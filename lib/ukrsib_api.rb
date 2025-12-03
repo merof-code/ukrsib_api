@@ -27,6 +27,7 @@ require_relative "ukrsib_api/transformers/statement_v3_transformer"
 require_relative "ukrsib_api/transformers/statement_party_details_transformer"
 require_relative "ukrsib_api/models/statement_party_details"
 require_relative "ukrsib_api/models/statement_v3"
+require_relative "ukrsib_api/version"
 
 module UkrsibAPI
   class Error < StandardError; end

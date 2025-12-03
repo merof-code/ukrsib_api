@@ -2,7 +2,7 @@
 
 module UkrsibAPI
   # main entry point for the gem
-  # see #balances, #transactions
+  # see #balances, #statements_v3
   class Client
     BASE_URL = "https://business.ukrsibbank.com/morpheus/"
     attr_reader :access_token, :adapter, :stubs, :auth
@@ -36,8 +36,8 @@ module UkrsibAPI
       UkrsibAPI::Resources::BalanceResource.new(self)
     end
 
-    # Returns a new instance of UkrsibAPI::Resources::TransactionResource for handling transaction-related API operations.
-    # @return [UkrsibAPI::Resources::TransactionResource] The transaction resource client.
+    # Returns a new instance of UkrsibAPI::Resources::StatementsV3Resource for handling statement-related API operations.
+    # @return [UkrsibAPI::Resources::StatementsV3Resource] The statement resource client.
     def statements_v3
       UkrsibAPI::Resources::StatementsV3Resource.new(self)
     end

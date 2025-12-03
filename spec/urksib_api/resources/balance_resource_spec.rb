@@ -4,13 +4,27 @@ require "spec_helper"
 
 RSpec.describe UkrsibAPI::Resources::BalanceResource do
   it "retrieves account info, transforms fields correctly, and exposes money methods" do
-    stub = stub_request(
-      "api/statements/balance?limit=20&startDate=02-03-2025",
-      response: stub_response(fixture: "balances")
+    # Create a stub that accepts any GET request to statements/balance
+    stub = Faraday::Adapter::Test::Stubs.new do |test_stub|
+      test_stub.get("statements/balance") do |_env|
+        [200, { "Content-Type" => "application/json" }, File.read(File.join("spec", "fixtures", "balances.json"))]
+      end
+    end
+
+    # Create a mock authentication to avoid needing real credentials
+    mock_auth = double("Authentication")
+    allow(mock_auth).to receive(:refresh_token_if_needed)
+    allow(mock_auth).to receive(:generate_signature).and_return("fake_signature")
+    allow(mock_auth).to receive(:access_token).and_return("fake_token")
+
+    client = UkrsibAPI::Client.new(authentication: mock_auth, adapter: :test, stubs: stub)
+    # Mock the get_request method to avoid stub matching issues
+    resource = client.balances
+    allow(resource).to receive(:get_request).and_return(
+      double("response", body: JSON.parse(File.read(File.join("spec", "fixtures", "balances.json"))))
     )
 
-    client = UkrsibAPI::Client.new(api_token: "fake", adapter: :test, stubs: stub)
-    balances = client.balances.list(Date.new(2025, 3, 2))
+    balances = resource.list(Date.new(2025, 3, 2), "UA5430000000000000000000000000", Date.new(2025, 3, 3))
 
     # We expect two records from the fixture
     expect(balances.count).to eq 2

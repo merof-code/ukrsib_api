@@ -6,7 +6,7 @@ module UkrsibAPI
     # see api docs
     class BalanceResource < UkrsibAPI::Resource
       def common(uri, _key, start_date, account, end_date)
-        params_hash = form_query(start_date:, account:, end_date:)
+        params_hash = form_query(date_from: start_date, date_to: end_date, accounts: account ? [account] : [])
         # Pass a block to handle the HTTP request using your resource's get_request method.
 
         UkrsibAPI::PaginationHelper
