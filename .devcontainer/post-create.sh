@@ -6,3 +6,5 @@ if [ -f .ruby-lsp/Gemfile ]; then
     cd .ruby-lsp
     bundle install
 fi
+
+npm install -g opencode-ai
