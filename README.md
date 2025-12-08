@@ -103,7 +103,27 @@ UkrsibAPI's has configurable logging logging is configured in [ukrsib_api.rb](./
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and the created tag, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+## CI/CD Pipeline
+
+This project uses GitHub Actions for automated testing and releasing:
+
+### Testing
+- **Trigger**: Push to `master`/`main` branches and pull requests
+- **Ruby Version**: 3.3
+- **Actions**: Install dependencies, run tests, upload coverage
+
+### Release
+- **Trigger**: Git tags starting with `v` (e.g., `v1.0.0`)
+- **Actions**: Run tests, build gem, publish to RubyGems, create GitHub release
+- **Required**: `RUBYGEMS_TOKEN` secret in repository settings
+
+### Setup for Publishing
+1. Generate RubyGems API token at https://rubygems.org/profile/api_keys
+2. Add `RUBYGEMS_TOKEN` to repository secrets in GitHub settings
+3. Create and push a version tag: `git tag v1.0.0 && git push origin v1.0.0`
+4. Release workflow will automatically publish the gem
+
+To install this gem onto your local machine, run `bundle exec rake install`.
 
 ### Development Environment
 
